@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>الفهم القرائي: رحلة إلى مركز العلوم</title>
+<style>
+  body{font-family:"Cairo",sans-serif;background:#f9fbff;margin:0;color:#003b73;line-height:1.9;position:relative}
+  body::before{content:"";position:fixed;inset:0;background:url("https://i.postimg.cc/Lhdfcttc/IMG-7700.jpg") no-repeat center/360px;opacity:.08;z-index:-1}
+  header{background:linear-gradient(to right,#003b73,#0057b7);border-bottom:4px solid #d4af37;color:#f8e38c;text-align:center;font-weight:bold;padding:16px 10px}
+  .container{max-width:900px;margin:auto;padding:18px}
+  .box{background:#fff;border:1px solid #d4af37;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.12);padding:16px;margin-bottom:14px}
+  .title{font-weight:bold;font-size:20px;color:#003b73;border-bottom:2px solid #d4af37;display:inline-block;padding-bottom:4px;margin-bottom:10px}
+  .q{margin-top:8px}
+  .choices{display:grid;gap:10px;margin-top:8px}
+  .btn{border:1px solid #b2c8ff;background:#eef3ff;border-radius:10px;padding:10px;font-size:17px;cursor:pointer;text-align:right}
+  .btn:hover{filter:brightness(1.03)}
+  .next{display:none;margin-top:12px;background:linear-gradient(to right,#d4af37,#f4d24d);color:#003b73;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;cursor:pointer}
+  .status{margin-top:8px;font-weight:bold}
+  .done{display:none;text-align:center;padding:18px;font-weight:bold}
+  .score{font-size:22px;color:#003b73}
+  footer{text-align:center;padding:16px;background:#fff0;border-top:0}
+  .back{background:linear-gradient(to right,#d4af37,#f4d24d);color:#003b73;border:none;border-radius:10px;padding:10px 20px;font-weight:bold;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+</style>
+</head>
+<body>
+
+<header>الفهم القرائي – رحلة إلى مركز العلوم</header>
+<div class="container">
+
+  <div class="box">
+    <div class="title">النص</div>
+    <p>ذهب طلاب الصف السادس في زيارةٍ إلى مركزِ العلوم في المدينة، وكان الجميع متحمّسًا لاكتشاف الأنشطة الجديدة. عند دخولهم، استقبلهم مرشدٌ مبتسم، واصطحبهم إلى قاعةٍ كبيرة مليئة بالأجهزة والنماذج العلمية. رأى الطلاب نموذجًا لكوكب الأرض يدور ببطء، يحيط به القمر، ممّا أثار فضولهم لمعرفة كيفية دوران الكواكب في الفضاء.</p>
+    <p>بعد ذلك، انتقلوا إلى جناح الطاقات المتجددة، وهناك شاهدوا تجربةً توضح كيفية تحويل أشعة الشمس إلى طاقة كهربائية. وقف الطلاب بانتباه، وكلٌّ منهم يدوّن ملاحظاته في دفتره. ثم اصطحبهم المرشد إلى مختبر التجارب، حيث قام بعرض تجربةٍ تُبيّن تأثير الحرارة على المواد.</p>
+    <p>في نهاية الرحلة، اجتمع الطلاب في القاعة الرئيسية، وقد امتلأت عيونهم بالانبهار، وشكروا المرشد على جولته المفيدة. وغادروا المركز وهم أكثر شغفًا بالعلم، متعهدين بأن يزوروه مجددًا في أقرب فرصة.</p>
+  </div>
+
+  <div class="box" id="quiz">
+    <div class="title">الأسئلة (اختر الإجابة الصحيحة)</div>
+    <div id="qwrap"></div>
+    <button class="next" id="nextBtn">السؤال التالي ⬅</button>
+    <div class="done" id="doneBox">
+      🎉 أحسنت! درجتك: <span class="score" id="scoreBox">0</span> / 100
+    </div>
+  </div>
+
+  <div class="box" style="text-align:center;font-weight:bold">✨ إعداد الأستاذ مقرن المطيري ✨</div>
+
+  <footer>
+    <button class="back" onclick="location.href='https://aass-2008-wq.github.io/'">⬅ الرجوع إلى منصة لغتي</button>
+  </footer>
+</div>
+
+<script>
+const questions = [
+  {q:"ضد كلمة «ببطء»:", ch:["بقوة","بسرعة","بثبات","بوضوح"], a:1},
+  {q:"مرادف كلمة «تُبيّن»:", ch:["تخفي","توضح","تنكر","تمنح"], a:1},
+  {q:"الفكرة العامة للنص:", ch:["رحلة ترفيهية إلى مدينة الألعاب","زيارة تعليمية ممتعة لمركز العلوم","تجربة رياضية جماعية","فعالية فنية للطلاب"], a:1},
+  {q:"ضمير «استقبلهم» يعود على:", ch:["مركز العلوم","المرشد","الطلاب","القاعة"], a:1},
+  {q:"من الذي دوّن ملاحظاته؟", ch:["المعلم","المرشد","الطلاب","الزوار"], a:2},
+  {q:"العلاقة بين (أشعة الشمس – الطاقة):", ch:["ترادف","تضاد","سبب ونتيجة","اقتباس"], a:2},
+  {q:"مشهد دوران الكواكب شاهده الطلاب في:", ch:["المختبر","قاعة الطاقات","قاعة النماذج","الساحة الخارجية"], a:2},
+  {q:"معنى كلمة «الانبهار»:", ch:["الحيرة","الإعجاب الشديد","الخوف","الغضب"], a:1},
+  {q:"انتقل الطلاب بعد جناح الطاقات إلى:", ch:["المختبر","المطعم","الفناء","قاعة المسرح"], a:0},
+  {q:"العنوان الأنسب للنص:", ch:["تجربة الحرارة","جولة في مركز العلوم","رحلة إلى حديقة الحيوان","زيارة مكتبة المدرسة"], a:1}
+];
+
+let idx=0, score=0;
+const qwrap=document.getElementById('qwrap');
+const nextBtn=document.getElementById('nextBtn');
+const doneBox=document.getElementById('doneBox');
+const scoreBox=document.getElementById('scoreBox');
+
+function render(){
+  const cur=questions[idx];
+  qwrap.innerHTML = `
+    <div class="q"><strong>${idx+1}) ${cur.q}</strong></div>
+    <div class="choices">
+      ${cur.ch.map((t,i)=>`<button class="btn" data-i="${i}">${"أ- ب- ج- د- ".split(" ")[i]||""} ${t}</button>`).join("")}
+    </div>
+    <div class="status" id="st"></div>
+  `;
+  nextBtn.style.display='none';
+  [...qwrap.querySelectorAll('.btn')].forEach(b=>{
+    b.onclick=()=>{
+      const pick=+b.dataset.i;
+      if(pick===cur.a){
+        score+=10;
+        document.getElementById('st').textContent='إجابة صحيحة ✅';
+        // اقفل الأزرار وافتح التالي
+        [...qwrap.querySelectorAll('.btn')].forEach(x=>x.disabled=true);
+        nextBtn.style.display='inline-block';
+      }else{
+        document.getElementById('st').textContent='إجابة خاطئة ❌ — حاول مرة أخرى';
+      }
+    };
+  });
+}
+nextBtn.onclick=()=>{
+  idx++;
+  if(idx<questions.length){ render(); }
+  else{
+    qwrap.innerHTML='';
+    nextBtn.style.display='none';
+    doneBox.style.display='block';
+    scoreBox.textContent=score.toString();
+  }
+};
+render();
+</script>
+</body>
+</html>
